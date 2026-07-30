@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WIN BY FORCE — Colonel Braddock</title>
+<meta name="description" content="WIN BY FORCE, a war manual by Colonel Braddock. Un manuel de guerre pour les hommes qui refusent de perdre.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Oswald:wght@500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0a09;
+    --panel:#151210;
+    --panel-2:#1c1814;
+    --gold:#b8862b;
+    --gold-light:#dcae5f;
+    --cream:#f3efe6;
+    --muted:#948c7d;
+    --line:#2a251e;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--cream);
+    font-family:'Inter',sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .lang{display:none;}
+  body.lang-fr .lang.fr{display:inherit;}
+  body.lang-en .lang.en{display:inherit;}
+  span.lang.fr, span.lang.en{display:none;}
+  body.lang-fr span.lang.fr{display:inline;}
+  body.lang-en span.lang.en{display:inline;}
+  body.lang-fr div.lang.fr, body.lang-fr li.lang.fr, body.lang-fr p.lang.fr{display:block;}
+  body.lang-en div.lang.en, body.lang-en li.lang.en, body.lang-en p.lang.en{display:block;}
+
+  a{color:inherit;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 28px;}
+  .eyebrow{
+    font-family:'Oswald',sans-serif;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    font-size:12px;
+    color:var(--gold-light);
+    font-weight:600;
+  }
+  h1,h2,h3{font-family:'Playfair Display',serif;margin:0;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+
+  /* ---------- HEADER ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(11,10,9,.86);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:16px 28px;max-width:1120px;margin:0 auto;
+  }
+  .brand{font-family:'Oswald',sans-serif;font-weight:600;letter-spacing:.12em;font-size:15px;color:var(--cream);}
+  .brand b{color:var(--gold-light);}
+  .nav-right{display:flex;align-items:center;gap:18px;}
+  .cta-small{
+    background:var(--gold);color:#161310;font-weight:600;font-family:'Oswald',sans-serif;
+    letter-spacing:.05em;font-size:13px;padding:9px 18px;border-radius:2px;text-decoration:none;
+    text-transform:uppercase;
+  }
+  .lang-toggle{
+    display:flex;border:1px solid var(--line);border-radius:20px;overflow:hidden;font-family:'Oswald',sans-serif;
+  }
+  .lang-toggle button{
+    background:none;border:none;color:var(--muted);font-size:12px;letter-spacing:.08em;
+    padding:6px 14px;cursor:pointer;font-family:inherit;font-weight:600;
+  }
+  .lang-toggle button.active{background:var(--gold);color:#161310;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:88px 0 60px;
+    background:
+      radial-gradient(ellipse 900px 500px at 15% -10%, rgba(184,134,43,.14), transparent 60%),
+      var(--bg);
+    border-bottom:1px solid var(--line);
+  }
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;}
+  .stamp{
+    display:inline-block;border:1.5px solid var(--gold);color:var(--gold-light);
+    font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+    padding:5px 12px;transform:rotate(-2deg);margin-bottom:22px;
+  }
+  .hero h1{font-size:clamp(42px,6vw,72px);line-height:0.98;font-weight:900;color:var(--cream);}
+  .hero h1 em{font-style:normal;color:var(--gold);}
+  .hero p.lede{
+    font-size:19px;color:var(--muted);max-width:46ch;margin:22px 0 32px;
+  }
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;}
+  .btn-primary{
+    background:var(--gold);color:#161310;font-family:'Oswald',sans-serif;font-weight:600;
+    letter-spacing:.06em;text-transform:uppercase;font-size:14px;padding:15px 30px;
+    text-decoration:none;border-radius:2px;
+  }
+  .btn-ghost{
+    border:1px solid var(--line);color:var(--cream);font-family:'Oswald',sans-serif;font-weight:600;
+    letter-spacing:.06em;text-transform:uppercase;font-size:14px;padding:14px 28px;
+    text-decoration:none;border-radius:2px;
+  }
+  .hero-cover{position:relative;}
+  .hero-cover img{
+    border-radius:2px;box-shadow:0 40px 80px -20px rgba(0,0,0,.7), 0 0 0 1px var(--line);
+    transform:rotate(1.5deg);
+  }
+  .hero-meta{display:flex;gap:26px;margin-top:34px;font-family:'Oswald',sans-serif;font-size:12px;
+    letter-spacing:.08em;color:var(--muted);text-transform:uppercase;}
+  .hero-meta b{color:var(--gold-light);display:block;font-family:'Playfair Display',serif;
+    font-size:22px;font-weight:900;letter-spacing:0;}
+
+  /* ---------- MANIFESTO STRIP ---------- */
+  .manifesto{
+    background:var(--panel);padding:80px 0;border-bottom:1px solid var(--line);
+  }
+  .manifesto blockquote{
+    font-family:'Playfair Display',serif;font-weight:700;font-style:italic;
+    font-size:clamp(24px,3.4vw,38px);line-height:1.35;color:var(--cream);
+    max-width:820px;margin:0 auto;text-align:center;
+  }
+  .manifesto cite{
+    display:block;text-align:center;margin-top:24px;font-style:normal;
+    font-family:'Oswald',sans-serif;letter-spacing:.14em;font-size:13px;color:var(--gold-light);
+    text-transform:uppercase;
+  }
+
+  /* ---------- FOR / NOT FOR ---------- */
+  .split{padding:96px 0;border-bottom:1px solid var(--line);}
+  .split h2{font-size:clamp(28px,3.6vw,40px);text-align:center;color:var(--cream);margin-bottom:8px;}
+  .split .eyebrow{display:block;text-align:center;margin-bottom:14px;}
+  .split-sub{text-align:center;color:var(--muted);max-width:56ch;margin:0 auto 52px;}
+  .split-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);
+    border:1px solid var(--line);}
+  .split-col{background:var(--bg);padding:38px 40px;}
+  .split-col h3{font-family:'Oswald',sans-serif;font-size:14px;letter-spacing:.1em;text-transform:uppercase;
+    margin-bottom:20px;}
+  .split-col.yes h3{color:var(--gold-light);}
+  .split-col.no h3{color:var(--muted);}
+  .split-col ul{margin:0;padding:0;list-style:none;}
+  .split-col li{padding:12px 0;border-top:1px solid var(--line);color:var(--cream);font-size:15px;}
+  .split-col li:first-child{border-top:none;}
+  .split-col.no li{color:var(--muted);}
+
+  /* ---------- TOC / DOSSIER ---------- */
+  .dossier{padding:96px 0;border-bottom:1px solid var(--line);}
+  .dossier-head{text-align:center;margin-bottom:56px;}
+  .dossier-head h2{font-size:clamp(28px,3.6vw,40px);margin-top:8px;}
+  .toc-list{border-top:1px solid var(--line);}
+  .toc-item{
+    display:grid;grid-template-columns:70px 1fr;gap:24px;padding:22px 0;
+    border-bottom:1px solid var(--line);align-items:baseline;
+  }
+  .toc-num{font-family:'JetBrains Mono',monospace;color:var(--gold);font-size:14px;}
+  .toc-item h4{font-family:'Playfair Display',serif;font-size:20px;color:var(--cream);margin:0 0 6px;}
+  .toc-item p{margin:0;color:var(--muted);font-size:14.5px;max-width:62ch;}
+
+  /* ---------- AUTHOR ---------- */
+  .author{padding:96px 0;border-bottom:1px solid var(--line);background:var(--panel);}
+  .author-grid{display:grid;grid-template-columns:220px 1fr;gap:44px;align-items:start;}
+  .author-grid img{border-radius:2px;box-shadow:0 20px 50px -20px rgba(0,0,0,.7);}
+  .author h2{font-size:28px;margin-bottom:6px;}
+  .author .role{color:var(--gold-light);font-family:'Oswald',sans-serif;font-size:13px;
+    letter-spacing:.1em;text-transform:uppercase;margin-bottom:18px;display:block;}
+  .author p{color:var(--muted);max-width:64ch;}
+
+  /* ---------- PRICING ---------- */
+  .pricing{padding:96px 0;border-bottom:1px solid var(--line);}
+  .pricing-head{text-align:center;margin-bottom:52px;}
+  .pricing-head h2{font-size:clamp(28px,3.6vw,40px);margin-top:8px;}
+  .price-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+  .price-card{
+    background:var(--panel);border:1px solid var(--line);padding:38px 36px;border-radius:3px;
+  }
+  .price-card .flag{font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:.12em;
+    color:var(--gold-light);text-transform:uppercase;margin-bottom:10px;display:block;}
+  .price-card h3{font-size:26px;color:var(--cream);margin-bottom:10px;}
+  .price-card .amount{font-family:'Playfair Display',serif;font-size:44px;font-weight:900;color:var(--cream);
+    margin:0;}
+  .price-card .amount sup{font-size:18px;color:var(--muted);font-weight:400;}
+  .price-row{display:flex;align-items:baseline;gap:14px;margin:18px 0 4px;}
+  .old-price{
+    font-family:'Oswald',sans-serif;font-size:20px;color:var(--muted);
+    text-decoration:line-through;text-decoration-color:var(--gold);text-decoration-thickness:2px;
+  }
+  .fcfa-price{font-family:'Oswald',sans-serif;font-size:13px;letter-spacing:.04em;color:var(--gold-light);
+    margin-bottom:6px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;}
+  .old-price-inline{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--gold);}
+  .price-card ul{list-style:none;padding:0;margin:22px 0 28px;}
+  .price-card li{padding:8px 0;color:var(--muted);font-size:14.5px;border-top:1px solid var(--line);}
+  .price-card li:first-child{border-top:none;}
+  .price-card .btn-primary{display:block;text-align:center;width:100%;}
+  .price-note{text-align:center;color:var(--muted);font-size:13px;margin-top:22px;}
+
+  /* ---------- WHATSAPP FLOATING BUTTON ---------- */
+  .whatsapp-float{
+    position:fixed;bottom:24px;right:24px;z-index:60;
+    display:flex;align-items:center;gap:10px;
+    background:#25D366;color:#0b0a09;text-decoration:none;
+    font-family:'Oswald',sans-serif;font-weight:600;font-size:13px;letter-spacing:.04em;
+    padding:13px 18px 13px 14px;border-radius:30px;
+    box-shadow:0 12px 30px -8px rgba(0,0,0,.6);
+  }
+  .whatsapp-float svg{width:20px;height:20px;flex-shrink:0;}
+  @media (max-width:600px){
+    .whatsapp-float span{display:none;}
+    .whatsapp-float{padding:14px;border-radius:50%;}
+  }
+
+  /* ---------- FAQ ---------- */
+  .faq{padding:96px 0;}
+  .faq-head{text-align:center;margin-bottom:48px;}
+  .faq-head h2{font-size:clamp(28px,3.6vw,40px);margin-top:8px;}
+  details{border-bottom:1px solid var(--line);padding:20px 0;}
+  summary{
+    cursor:pointer;font-family:'Oswald',sans-serif;font-size:15.5px;letter-spacing:.02em;
+    color:var(--cream);list-style:none;display:flex;justify-content:space-between;align-items:center;
+  }
+  summary::-webkit-details-marker{display:none;}
+  summary::after{content:'+';color:var(--gold);font-size:22px;font-family:'Inter',sans-serif;}
+  details[open] summary::after{content:'–';}
+  details p{color:var(--muted);margin:14px 0 0;max-width:72ch;font-size:15px;}
+
+  /* ---------- FOOTER ---------- */
+  footer{border-top:1px solid var(--line);padding:44px 0;background:var(--panel);}
+  .footer-grid{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;}
+  footer .brand{opacity:.85;}
+  footer .fine{color:var(--muted);font-size:13px;}
+
+  @media (max-width:820px){
+    .hero-grid{grid-template-columns:1fr;}
+    .hero-cover{order:-1;max-width:280px;margin:0 auto;}
+    .split-grid{grid-template-columns:1fr;}
+    .author-grid{grid-template-columns:1fr;}
+    .author-grid img{width:140px;}
+    .price-grid{grid-template-columns:1fr;}
+    .toc-item{grid-template-columns:44px 1fr;}
+  }
+</style>
+</head>
+<body class="lang-fr">
+
+<header>
+  <div class="nav">
+    <div class="brand">WIN <b>BY FORCE</b></div>
+    <div class="nav-right">
+      <div class="lang-toggle">
+        <button id="btn-fr" class="active" onclick="setLang('fr')">FR</button>
+        <button id="btn-en" onclick="setLang('en')">EN</button>
+      </div>
+      <a href="#" id="nav-cta" class="cta-small">
+        <span class="lang fr">Acheter</span><span class="lang en">Get it</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="stamp">
+        <span class="lang fr">Manuel de combat — pas de d&eacute;veloppement personnel</span>
+        <span class="lang en">Combat manual — not self-help</span>
+      </div>
+      <h1>
+        <span class="lang fr">GAGNE<br>PAR LA <em>FORCE</em></span>
+        <span class="lang en">WIN<br>BY <em>FORCE</em></span>
+      </h1>
+      <p class="lede">
+        <span class="lang fr">Un manuel de guerre en 10 chapitres pour tuer la version faible de toi-m&ecirc;me et construire un standard que la m&eacute;diocrit&eacute; n'ose plus approcher.</span>
+        <span class="lang en">A 10-chapter war manual built to kill the weak version of yourself and build a standard mediocrity no longer dares approach.</span>
+      </p>
+      <div class="hero-ctas">
+        <a href="#" id="hero-cta" class="btn-primary">
+          <span class="lang fr">Obtenir le livre</span><span class="lang en">Get the book</span>
+        </a>
+        <a href="#toc" class="btn-ghost">
+          <span class="lang fr">Voir les 10 chapitres</span><span class="lang en">See all 10 chapters</span>
+        </a>
+      </div>
+      <div class="hero-meta">
+        <div><b>10</b><span class="lang fr">Chapitres</span><span class="lang en">Chapters</span></div>
+        <div><b>FR / EN</b><span class="lang fr">Deux &eacute;ditions</span><span class="lang en">Two editions</span></div>
+        <div><b>PDF</b><span class="lang fr">Format num&eacute;rique</span><span class="lang en">Digital format</span></div>
+      </div>
+    </div>
+    <div class="hero-cover">
+      <img id="cover-img" src="assets/cover-fr.jpg" alt="WIN BY FORCE book cover">
+    </div>
+  </div>
+</section>
+
+<!-- ============ MANIFESTO ============ -->
+<section class="manifesto">
+  <div class="wrap">
+    <blockquote>
+      <span class="lang fr">&laquo;&nbsp;Le monde n'a jamais &eacute;t&eacute; juste. Il r&eacute;compense ceux qui prennent, ceux qui imposent, ceux qui refusent de s'excuser d'exister.&nbsp;&raquo;</span>
+      <span class="lang en">&ldquo;The world was never fair. It rewards those who take, those who impose, those who refuse to apologize for existing.&rdquo;</span>
+    </blockquote>
+    <cite>— Colonel Braddock</cite>
+  </div>
+</section>
+
+<!-- ============ FOR / NOT FOR ============ -->
+<section class="split">
+  <div class="wrap">
+    <span class="eyebrow lang fr" style="text-align:center;display:block;">Avant d'acheter</span>
+    <span class="eyebrow lang en" style="text-align:center;display:block;">Before you buy</span>
+    <h2><span class="lang fr">Ce livre n'est pas fait pour tout le monde</span><span class="lang en">This book isn't for everyone</span></h2>
+    <p class="split-sub">
+      <span class="lang fr">Sois honn&ecirc;te avec toi-m&ecirc;me avant de tourner la premi&egrave;re page.</span>
+      <span class="lang en">Be honest with yourself before you turn the first page.</span>
+    </p>
+    <div class="split-grid">
+      <div class="split-col yes">
+        <h3><span class="lang fr">Continue si</span><span class="lang en">Keep going if</span></h3>
+        <ul>
+          <li class="lang fr">Tu es pr&ecirc;t &agrave; regarder ta vie en face, sans filtre</li>
+          <li class="lang en">You're ready to look your life in the eye, no filter</li>
+          <li class="lang fr">Tu veux des r&egrave;gles claires, pas des affirmations vagues</li>
+          <li class="lang en">You want clear rules, not vague affirmations</li>
+          <li class="lang fr">Tu es pr&ecirc;t &agrave; agir dans les 24h suivant ta lecture</li>
+          <li class="lang en">You're ready to act within 24 hours of reading</li>
+          <li class="lang fr">Tu veux un standard, pas un remontant temporaire</li>
+          <li class="lang en">You want a standard, not a temporary pick-me-up</li>
+        </ul>
+      </div>
+      <div class="split-col no">
+        <h3><span class="lang fr">Ferme-le si</span><span class="lang en">Close it if</span></h3>
+        <ul>
+          <li class="lang fr">Tu cherches un livre qui te dit que tout va bien</li>
+          <li class="lang en">You want a book that tells you everything's fine</li>
+          <li class="lang fr">Tu veux un ton doux et des excuses valid&eacute;es</li>
+          <li class="lang en">You want a gentle tone and validated excuses</li>
+          <li class="lang fr">Tu n'es pas pr&ecirc;t &agrave; remettre en question tes habitudes</li>
+          <li class="lang en">You're not ready to question your habits</li>
+          <li class="lang fr">Tu cherches de la th&eacute;orie sans passage &agrave; l'action</li>
+          <li class="lang en">You want theory with no call to action</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TOC / DOSSIER ============ -->
+<section class="dossier" id="toc">
+  <div class="wrap">
+    <div class="dossier-head">
+      <span class="eyebrow lang fr">Dossier de combat</span>
+      <span class="eyebrow lang en">The battle plan</span>
+      <h2><span class="lang fr">10 chapitres, aucune fioriture</span><span class="lang en">10 chapters, zero filler</span></h2>
+    </div>
+    <div class="toc-list">
+
+      <div class="toc-item">
+        <div class="toc-num">01</div>
+        <div>
+          <h4><span class="lang fr">Le R&eacute;veil</span><span class="lang en">The Wake-Up Call</span></h4>
+          <p class="lang fr">Le moment o&ugrave; tu r&eacute;alises que la vie moyenne est une prison confortable — et que tu en es le gardien.</p>
+          <p class="lang en">The moment you realize the average life is a comfortable prison — and you're the one guarding the door.</p>
+        </div>
+      </div>
+
+      <div class="toc-item">
+        <div class="toc-num">02</div>
+        <div>
+          <h4><span class="lang fr">La Force avant les &Eacute;motions</span><span class="lang en">Force Over Feelings</span></h4>
+          <p class="lang fr">Pourquoi la motivation est une drogue de faible, et la discipline froide l'arme des hommes dangereux.</p>
+          <p class="lang en">Why motivation is a weak man's drug, and cold discipline the weapon of dangerous men.</p>
+        </div>
+      </div>
+
+      <div class="toc-item">
+        <div class="toc-num">03</div>
+        <div>
+          <h4><span class="lang fr">L'Ennemi Int&eacute;rieur</span><span class="lang en">The Enemy Within</span></h4>
+          <p class="lang fr">Ton vrai adversaire n'est jamais le syst&egrave;me. C'est ta faiblesse, ta paresse, tes excuses.</p>
+          <p class="lang en">Your real opponent is never the system. It's your weakness, your laziness, your excuses.</p>
+        </div>
+      </div>
+
+      <div class="toc-item">
+        <div class="toc-num">04</div>
+        <div>
+          <h4><span class="lang fr">Construire ou &Ecirc;tre Construit</span><span class="lang en">Build or Be Built</span></h4>
+          <p class="lang fr">Chaque heure de ta vie a un propri&eacute;taire. La seule question qui compte : qui ?</p>
+          <p class="lang en">Every hour of your life has an owner. The only question that matters: who?</p>
+        </div>
+      </div>
+
+      <div class="toc-item">
+        <div class="toc-num">05</div>
+        <div>
+          <h4><span class="lang fr">L'Argent est une Arme</span><span class="lang en">Money Is a Weapon</span></h4>
+          <p class="lang fr">Accumuler avant d'exhiber. Traiter chaque euro comme un outil de pouvoir, jamais comme un trophée.</p>
+          <p class="lang en">Accumulate before you show off. Treat every dollar as a tool of power, never a trophy.</p>
+        </div>
+      </div>
+
+      <div class="toc-item">
+        <div class="toc-num">06</div>
+        <div>
+          <h4><span class="lang fr">L'Esprit de Meute</span><span class="lang en">The Pack Mentality</span></h4>
+          <p class="lang fr">Ton cercle est un miroir. Stressed winner ou happy loser — choisis ton camp.</p>
+          <p class="lang en">Your circle is a mirror. Stressed winner or happy loser — choose your side.</p>
+        </div>
+      </div>
+
+      <div class="toc-item">
+        <div class="toc-num">07</div>
+        <div>
+          <h4><span class="lang fr">La Douleur est le Prix</span><span class="lang en">Pain Is the Price</span></h4>
+          <p class="lang fr">Never ever miss a day. La r&eacute;gularit&eacute; bat toujours l'intensit&eacute;.</p>
+          <p class="lang en">Never ever miss a day. Consistency always beats intensity.</p>
+        </div>
+      </div>
+
+      <div class="toc-item">
+        <div class="toc-num">08</div>
+        <div>
+          <h4><span class="lang fr">Le Contr&ocirc;le du Cadre</span><span class="lang en">Frame Control</span></h4>
+          <p class="lang fr">Le respect n'est jamais donn&eacute;. Il est pris, par celui qui d&eacute;finit les r&egrave;gles.</p>
+          <p class="lang en">Respect is never given. It's taken, by whoever sets the rules.</p>
+        </div>
+      </div>
+
+      <div class="toc-item">
+        <div class="toc-num">09</div>
+        <div>
+          <h4><span class="lang fr">Aucune Strat&eacute;gie de Sortie</span><span class="lang en">No Exit Strategy</span></h4>
+          <p class="lang fr">Tant que tu gardes un plan B, tu ne donneras jamais tout.</p>
+          <p class="lang en">As long as you keep a Plan B, you'll never give everything.</p>
+        </div>
+      </div>
+
+      <div class="toc-item">
+        <div class="toc-num">10</div>
+        <div>
+          <h4><span class="lang fr">Gagner par la Force — Le Standard Final</span><span class="lang en">Win By Force — The Final Standard</span></h4>
+          <p class="lang fr">La force n'est pas un trait de caract&egrave;re. C'est une d&eacute;cision r&eacute;p&eacute;t&eacute;e jusqu'&agrave; devenir identit&eacute;.</p>
+          <p class="lang en">Force isn't a personality trait. It's a decision, repeated until it becomes identity.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ AUTHOR ============ -->
+<section class="author">
+  <div class="wrap author-grid">
+    <img src="assets/cover-fr.jpg" alt="Colonel Braddock">
+    <div>
+      <span class="role">
+        <span class="lang fr">L'auteur</span><span class="lang en">The Author</span>
+      </span>
+      <h2>Abdallah K. Elie <span style="color:var(--gold-light);">— Colonel Braddock</span></h2>
+      <p class="lang fr">Entrepreneur, trader et auteur, il op&egrave;re sous la banni&egrave;re Co&iuml;ncidence Capital, o&ugrave; il applique aux march&eacute;s financiers la m&ecirc;me discipline sans concession qu'il pr&ocirc;ne dans ce livre : standard &eacute;lev&eacute;, ex&eacute;cution froide, aucune excuse. WIN BY FORCE est le premier volet d'une &oelig;uvre consacr&eacute;e &agrave; la discipline, &agrave; la construction d'empire et &agrave; la souverainet&eacute; personnelle.</p>
+      <p class="lang en">Entrepreneur, trader, and author, he operates under the Coincidence Capital banner, applying to the financial markets the same uncompromising discipline he preaches in this book: high standard, cold execution, no excuses. WIN BY FORCE is the first installment of a body of work devoted to discipline, empire-building, and personal sovereignty.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRICING ============ -->
+<section class="pricing" id="pricing">
+  <div class="wrap">
+    <div class="pricing-head">
+      <span class="eyebrow lang fr" style="text-align:center;display:block;">Rejoins le combat</span>
+      <span class="eyebrow lang en" style="text-align:center;display:block;">Join the fight</span>
+      <h2><span class="lang fr">Choisis ton &eacute;dition</span><span class="lang en">Choose your edition</span></h2>
+    </div>
+    <div class="price-grid">
+      <div class="price-card">
+        <span class="flag lang fr">&Eacute;dition fran&ccedil;aise</span>
+        <span class="flag lang en">French Edition</span>
+        <h3>WIN BY FORCE — FR</h3>
+        <div class="price-row">
+          <span class="old-price">19&nbsp;$</span>
+          <span class="amount">9<sup>,99&nbsp;$</sup></span>
+        </div>
+        <div class="fcfa-price">
+          <span class="old-price-inline">≈ 11&nbsp;400 FCFA</span>
+          <span class="lang fr">≈ 6&nbsp;000 FCFA promo</span>
+          <span class="lang en">≈ 6,000 FCFA promo</span>
+        </div>
+        <ul>
+          <li class="lang fr">PDF haute qualit&eacute;, 110 pages</li>
+          <li class="lang en">High-quality PDF, 110 pages</li>
+          <li class="lang fr">10 chapitres + annexe des 30 lois</li>
+          <li class="lang en">10 chapters + appendix of 30 laws</li>
+          <li class="lang fr">Glossaire &amp; auto-&eacute;valuation inclus</li>
+          <li class="lang en">Glossary &amp; self-assessment included</li>
+        </ul>
+        <a href="#" class="btn-primary buy-btn" data-lang="fr">
+          <span class="lang fr">Acheter sur WhatsApp</span>
+          <span class="lang en">Buy on WhatsApp</span>
+        </a>
+      </div>
+      <div class="price-card">
+        <span class="flag lang fr">&Eacute;dition anglaise</span>
+        <span class="flag lang en">English Edition</span>
+        <h3>WIN BY FORCE — EN</h3>
+        <div class="price-row">
+          <span class="old-price">19&nbsp;$</span>
+          <span class="amount">9<sup>.99&nbsp;$</sup></span>
+        </div>
+        <div class="fcfa-price">
+          <span class="old-price-inline">≈ 11,400 FCFA</span>
+          <span class="lang fr">≈ 6&nbsp;000 FCFA promo</span>
+          <span class="lang en">≈ 6,000 FCFA promo</span>
+        </div>
+        <ul>
+          <li class="lang fr">PDF haute qualit&eacute;, 101 pages</li>
+          <li class="lang en">High-quality PDF, 101 pages</li>
+          <li class="lang fr">10 chapitres + annexe des 30 lois</li>
+          <li class="lang en">10 chapters + appendix of 30 laws</li>
+          <li class="lang fr">Glossaire &amp; auto-&eacute;valuation inclus</li>
+          <li class="lang en">Glossary &amp; self-assessment included</li>
+        </ul>
+        <a href="#" class="btn-primary buy-btn" data-lang="en">
+          <span class="lang fr">Acheter sur WhatsApp</span>
+          <span class="lang en">Buy on WhatsApp</span>
+        </a>
+      </div>
+    </div>
+    <p class="price-note">
+      <span class="lang fr">Prix promo -47% valable pour un temps limit&eacute;. &Eacute;quivalent FCFA indicatif (taux ≈ 600 XOF/USD). Paiement via WhatsApp : Mobile Money, carte ou virement selon disponibilit&eacute;.</span>
+      <span class="lang en">Promo price -47% for a limited time. FCFA equivalent is indicative (rate ≈ 600 XOF/USD). Payment via WhatsApp: Mobile Money, card, or transfer depending on availability.</span>
+    </p>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="faq">
+  <div class="wrap">
+    <div class="faq-head">
+      <span class="eyebrow lang fr" style="text-align:center;display:block;">Questions</span>
+      <span class="eyebrow lang en" style="text-align:center;display:block;">Questions</span>
+      <h2><span class="lang fr">Avant de rejoindre le combat</span><span class="lang en">Before you join the fight</span></h2>
+    </div>
+
+    <details open>
+      <summary><span class="lang fr">Quel format vais-je recevoir ?</span><span class="lang en">What format will I receive?</span></summary>
+      <p class="lang fr">Un fichier PDF haute qualit&eacute;, mise en page professionnelle, t&eacute;l&eacute;chargeable imm&eacute;diatement apr&egrave;s l'achat.</p>
+      <p class="lang en">A high-quality PDF file, professionally laid out, downloadable immediately after purchase.</p>
+    </details>
+    <details>
+      <summary><span class="lang fr">Le livre existe-t-il en fran&ccedil;ais et en anglais ?</span><span class="lang en">Is the book available in French and English?</span></summary>
+      <p class="lang fr">Oui. Les deux &eacute;ditions sont des adaptations compl&egrave;tes l'une de l'autre, pas de simples traductions litt&eacute;rales.</p>
+      <p class="lang en">Yes. Both editions are full adaptations of one another, not literal translations.</p>
+    </details>
+    <details>
+      <summary><span class="lang fr">Est-ce un livre de d&eacute;veloppement personnel classique ?</span><span class="lang en">Is this a typical self-help book?</span></summary>
+      <p class="lang fr">Non. Le ton est volontairement direct et sans complaisance. Consulte la section &laquo;&nbsp;avant d'acheter&nbsp;&raquo; plus haut pour savoir si c'est fait pour toi.</p>
+      <p class="lang en">No. The tone is deliberately direct and unflinching. Check the "before you buy" section above to see if it's for you.</p>
+    </details>
+    <details>
+      <summary><span class="lang fr">Comment se passe l'achat ?</span><span class="lang en">How does the purchase work?</span></summary>
+      <p class="lang fr">Tu cliques sur "Acheter", un message pr&eacute;-rempli s'ouvre sur WhatsApp. On confirme le paiement ensemble (Mobile Money, carte ou virement) et tu re&ccedil;ois le PDF directement.</p>
+      <p class="lang en">You click "Buy," a pre-filled message opens on WhatsApp. We confirm payment together (Mobile Money, card, or transfer) and you receive the PDF directly.</p>
+    </details>
+    <details>
+      <summary><span class="lang fr">Y a-t-il une garantie ?</span><span class="lang en">Is there a guarantee?</span></summary>
+      <p class="lang fr">Les modalités de garantie seront précisées au lancement des ventes.</p>
+      <p class="lang en">Guarantee terms will be confirmed when sales officially launch.</p>
+    </details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-grid">
+    <div class="brand">WIN <b>BY FORCE</b> — <span class="lang fr">un manuel Co&iuml;ncidence Capital</span><span class="lang en">a Coincidence Capital manual</span></div>
+    <div class="fine">
+      <span class="lang fr">Contact : </span><span class="lang en">Contact: </span>
+      <a href="mailto:abdallahkabore82@gmail.com">abdallahkabore82@gmail.com</a>
+      &nbsp;·&nbsp; WhatsApp <a href="https://wa.me/22656450539" target="_blank" rel="noopener">+226 56 45 05 39</a>
+      <br>&copy; 2026 Abdallah K. Elie — Colonel Braddock.
+      <span class="lang fr">Tous droits r&eacute;serv&eacute;s.</span><span class="lang en">All rights reserved.</span>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/22656450539" target="_blank" rel="noopener" class="whatsapp-float" id="whatsapp-float">
+  <svg viewBox="0 0 24 24" fill="#0b0a09"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.28-1.38a9.9 9.9 0 0 0 4.76 1.21h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm5.8 14.07c-.24.68-1.4 1.3-1.93 1.38-.5.08-1.12.11-1.8-.11-.42-.13-.96-.31-1.65-.6-2.9-1.25-4.79-4.17-4.94-4.36-.14-.2-1.18-1.57-1.18-3 0-1.42.75-2.12 1.02-2.41.26-.28.57-.36.76-.36.19 0 .38 0 .55.01.18.01.41-.07.64.49.24.57.81 1.98.88 2.12.07.14.12.31.02.5-.09.19-.14.31-.28.48-.14.16-.29.36-.42.48-.14.14-.28.29-.12.56.16.28.71 1.17 1.53 1.9 1.05.94 1.94 1.23 2.21 1.37.28.14.44.12.6-.07.16-.19.68-.79.87-1.06.19-.28.37-.23.63-.14.26.1 1.65.78 1.94.92.28.14.47.21.54.33.07.12.07.68-.17 1.36z"/></svg>
+  <span><span class="lang fr">Discuter sur WhatsApp</span><span class="lang en">Chat on WhatsApp</span></span>
+</a>
+
+<script>
+  var WHATSAPP_NUMBER = '22656450539';
+  var MESSAGES = {
+    fr: "Bonjour, je veux acheter le livre WIN BY FORCE (édition française) au prix promo 9,99$.",
+    en: "Hello, I'd like to buy the WIN BY FORCE book (English edition) at the promo price of $9.99."
+  };
+
+  function waLink(lang){
+    return 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(MESSAGES[lang]);
+  }
+
+  function updateBuyLinks(lang){
+    var navCta = document.getElementById('nav-cta');
+    var heroCta = document.getElementById('hero-cta');
+    if (navCta) navCta.href = waLink(lang);
+    if (heroCta) heroCta.href = waLink(lang);
+    document.querySelectorAll('.buy-btn').forEach(function(btn){
+      var editionLang = btn.getAttribute('data-lang') || lang;
+      btn.href = waLink(editionLang);
+      btn.target = '_blank';
+      btn.rel = 'noopener';
+    });
+  }
+
+  function setLang(lang){
+    document.body.className = 'lang-' + lang;
+    document.getElementById('btn-fr').classList.toggle('active', lang === 'fr');
+    document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+    document.getElementById('cover-img').src = 'assets/cover-' + lang + '.jpg';
+    document.documentElement.lang = lang;
+    updateBuyLinks(lang);
+    try { localStorage.setItem('wbf-lang', lang); } catch(e) {}
+  }
+  (function(){
+    var initialLang = 'fr';
+    try {
+      var saved = localStorage.getItem('wbf-lang');
+      if (saved === 'en') initialLang = 'en';
+    } catch(e) {}
+    setLang(initialLang);
+  })();
+</script>
+
+</body>
+</html>
